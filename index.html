@@ -3,133 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f6f6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shifts">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Shift Pay Tracker</title>
 <style>
-:root{--bg:#f2f4f3;--card:#fff;--ink:#1c2430;--mute:#66707d;--line:#dde2e0;--acc:#0f766e;--acc-ink:#fff;--sun:#fdf1ee;--hol:#c2410c;--r:10px;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181d;--card:#1d232b;--ink:#e8ecef;--mute:#9aa4af;--line:#303842;--acc:#2dd4bf;--acc-ink:#0b1b19;--sun:#2a2020;--hol:#fb923c;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#14181d;--card:#1d232b;--ink:#e8ecef;--mute:#9aa4af;--line:#303842;--acc:#2dd4bf;--acc-ink:#0b1b19;--sun:#2a2020;--hol:#fb923c;color-scheme:dark}
+:root{--bg:#f3f6f6;--card:#fff;--ink:#14202b;--mute:#6b7886;--line:#e3e9e8;--soft:#eef3f2;--acc:#0f766e;--acc-ink:#fff;--sun:#e11d48;--hol:#ea580c;--ngt:#6d5dfc;--g1:#0f766e;--g2:#0b6b8f;--r:18px;--sh:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.18);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1216;--card:#161d24;--ink:#e9eef2;--mute:#92a0ad;--line:#242e38;--soft:#1e2832;--acc:#2dd4bf;--acc-ink:#06201c;--sun:#fb7185;--hol:#fb923c;--ngt:#a5b4fc;--g1:#0f5f59;--g2:#0e4d73;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1216;--card:#161d24;--ink:#e9eef2;--mute:#92a0ad;--line:#242e38;--soft:#1e2832;--acc:#2dd4bf;--acc-ink:#06201c;--sun:#fb7185;--hol:#fb923c;--ngt:#a5b4fc;--g1:#0f5f59;--g2:#0e4d73;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:4px 0 14px}
-h2{font-size:1rem;margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1{font-size:1.15rem;margin:0;letter-spacing:-.01em}
+h2{margin:0}
+h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0 0 12px}
+main{max-width:600px;margin:0 auto;padding:4px 14px calc(100px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(14px,calc((100% - 572px)/2));background:var(--bg)}
+.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;display:grid;place-items:center;font-size:16px}
 button,input,select{font:inherit;color:inherit}
-button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer}
-button.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-button.d{color:var(--hol)}
+button{background:var(--soft);border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.97)}
+button.p{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+button.d{color:var(--sun)}
+button.icon{width:42px;min-height:42px;padding:0;border-radius:50%;font-size:18px;display:grid;place-items:center}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px;min-height:40px;width:100%;font-size:16px}
-input[type=checkbox],input[type=radio]{width:auto}
-input[type=color]{padding:2px;height:36px}
-label{display:block;font-size:.85rem;color:var(--mute)}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.sp{justify-content:space-between}
-.sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-.sum div{border-left:3px solid var(--line);padding-left:10px}
-.sum b{display:block;font-size:1.2rem}
-.sum span{font-size:.8rem;color:var(--mute)}
-.sum .big{border-color:var(--acc)}
-.sum .big b{font-size:1.6rem;color:var(--acc)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dow{font-size:.75rem;color:var(--mute);text-align:center;padding-bottom:2px}
-.day{min-height:72px;border:1px solid var(--line);border-radius:8px;padding:4px;text-align:left;background:var(--card);display:flex;flex-direction:column;gap:3px;overflow:hidden}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--mute);margin:0 0 5px 2px}
+input,select{font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--acc);background:var(--card)}
+input[type=color]{padding:4px;height:46px}
+select:disabled{opacity:.5}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis}
+.sel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pill{max-width:46vw}.pill select{border-radius:999px;font-weight:600;min-height:42px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g2 .full{grid-column:1/-1}
+.act{display:flex;gap:10px;flex-wrap:wrap}.act button{flex:1 1 auto}
+.note{font-size:.8rem;color:var(--mute);margin:12px 0 0;line-height:1.5}
+.hint{text-align:center;color:var(--mute);font-size:.8rem;margin:0 0 10px}
+.vt{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
+.mhead h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.seg{display:flex;background:var(--soft);border-radius:13px;padding:3px}
+.seg button{background:none;min-height:38px;padding:0 12px;border-radius:10px;font-size:.9rem}
+.seg button:active{background:var(--card)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:24px;padding:18px;margin-bottom:10px;box-shadow:0 16px 30px -16px var(--g2)}
+.hero::after{content:"";position:absolute;right:-44px;top:-54px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero .lbl{font-size:.8rem;font-weight:600;opacity:.85}
+.hero .amt{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:2px 0 8px}
+.hero .amt small{font-size:.9rem;font-weight:700;opacity:.8;margin-left:6px;letter-spacing:0}
+.hero .sub{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stats div{background:var(--card);border-radius:14px;padding:10px 4px 9px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font-size:1.1rem}
+.stats span{font-size:.7rem;font-weight:600;color:var(--mute)}
+.stats .n b{color:var(--ngt)}.stats .s b{color:var(--sun)}.stats .h b{color:var(--hol)}
+.cal-card{padding:12px 10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{font-size:.66rem;font-weight:700;color:var(--mute);text-align:center;text-transform:uppercase;letter-spacing:.04em;padding-bottom:4px}
+.day{aspect-ratio:1/1.12;min-height:0;padding:4px 0 0;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;position:relative;font-weight:600}
 .day.off{visibility:hidden}
-.day.sun{background:var(--sun)}
-.day.today{box-shadow:inset 0 0 0 2px var(--acc)}
-.day .n{font-size:.8rem;color:var(--mute)}
-.day.hol .n{color:var(--hol);font-weight:700}
-.chip{font-weight:700;font-size:.85rem;border-radius:5px;padding:1px 6px;color:#fff;align-self:flex-start}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
-.list{display:grid;gap:6px;margin-bottom:12px}
-.list .row{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);width:min(380px,92vw);padding:16px}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-.opt{display:flex;gap:8px;align-items:center;padding:6px 0;color:var(--ink);font-size:.95rem}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tabs button[aria-selected=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.note{font-size:.8rem;color:var(--mute);margin:8px 0 0}
-@media(max-width:560px){.cal{gap:3px}.day{min-height:60px;padding:3px;border-radius:6px}.sum{grid-template-columns:repeat(2,1fr)}.sum .big{grid-column:1/-1}.tabs button{flex:1}.chip{font-size:.72rem;padding:0 4px}main{padding:10px}}
+.day .n{min-width:20px;height:20px;display:grid;place-items:center;font-size:.78rem;color:var(--mute);border-radius:50%;line-height:1}
+.day.sun .n{color:var(--sun)}
+.day.today .n{background:var(--acc);color:var(--acc-ink);font-weight:800}
+.day[style]{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--c)}
+@supports(background:color-mix(in srgb,red,blue)){.day[style]{background:color-mix(in srgb,var(--c) 16%,var(--card))}}
+.day.hol:not([style]){box-shadow:inset 0 0 0 1.5px var(--hol)}
+.day.hol::after{content:"★";position:absolute;top:2px;right:4px;font-size:.62rem;color:var(--hol)}
+.chip{margin-top:auto;margin-bottom:5px;background:var(--c);color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 7px;line-height:1.3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.legend b{color:var(--ink)}
+.list{display:grid;gap:10px;margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.srow .code{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;flex:none}
+.srow .meta{flex:1;min-width:0}.srow .meta b{display:block}.srow .meta span{font-size:.8rem;color:var(--mute)}
+.srow button{width:40px;min-height:40px;padding:0;border-radius:12px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:6px;width:min(420px,calc(100% - 24px));border-radius:24px;background:var(--card);box-shadow:0 10px 30px -8px rgba(0,0,0,.3),0 0 0 1px var(--line)}
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb,red,blue)){.bar{background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+.bar button{flex:1;background:none;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;min-height:54px;font-size:.7rem;font-weight:700;color:var(--mute)}
+.bar button[aria-current=page]{background:var(--soft);color:var(--acc)}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);width:100%;max-width:480px;max-height:88vh;margin:auto auto 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+dialog[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog::backdrop{background:rgba(8,14,20,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@media(min-width:600px){dialog{margin:auto;border-radius:26px;padding-bottom:16px}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+dialog h2{font-size:1.1rem;margin:0 0 12px}
+.opts{display:grid;gap:8px;margin-bottom:8px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:12px 14px;min-height:52px;font-size:.95rem;font-weight:600;color:var(--ink);margin:0;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);flex:none;display:grid;place-items:center}
+.opt input:checked+.dot{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 4px var(--soft)}
+.opt input:focus-visible+.dot{outline:2px solid var(--acc);outline-offset:2px}
+.opt.hol{margin-bottom:12px}.opt.hol .dot{border-radius:7px}
+.opt.hol input:checked+.dot{box-shadow:none}.opt.hol input:checked+.dot::after{content:"✓";color:var(--acc-ink);font-size:.8rem;font-weight:800}
+.opt em{font-style:normal;font-weight:500;font-size:.85rem;color:var(--mute);margin-left:auto}
+.sw{width:12px;height:12px;border-radius:4px;flex:none}
+@media(max-width:380px){.hero .amt{font-size:2rem}.mhead h2{font-size:1.3rem}.seg button{padding:0 9px}}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">☾</span><h1>Shifts</h1></div>
+  <div class="sel pill"><select id="prof" aria-label="Timetable"></select></div>
+  <button id="theme" class="icon" aria-label="Change theme"></button>
+</header>
+
 <main>
-<div class="row sp"><h1>Shift Pay Tracker</h1><button id="theme" aria-label="Change theme"></button></div>
-
-<section class="card">
-  <div class="row sp" style="margin-bottom:12px">
-    <button id="prev" aria-label="Previous month">‹</button>
-    <h2 id="mt" style="margin:0"></h2>
-    <button id="next" aria-label="Next month">›</button>
-  </div>
-  <div class="sum" id="sum"></div>
+<section id="v-cal" class="view">
+  <div class="mhead"><h2 id="mt"></h2>
+    <div class="seg"><button id="prev" aria-label="Previous month">‹</button><button id="today">Today</button><button id="next" aria-label="Next month">›</button></div></div>
+  <div class="hero" id="hero"></div>
+  <div class="stats" id="stats"></div>
+  <div class="card cal-card"><div class="cal" id="cal"></div><div class="legend" id="legend"></div></div>
+  <p class="hint">Tap a day to set a shift or mark a public holiday. Swipe the calendar to change month.</p>
 </section>
 
-<section class="card">
-  <div class="cal" id="cal"></div>
-  <p class="note">Tap a day to assign a shift or mark a public holiday. Sundays are tinted.</p>
-</section>
-
-<section class="card">
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-t="shifts">Shift templates</button>
-    <button role="tab" aria-selected="false" data-t="settings">Pay settings</button>
-    <button role="tab" aria-selected="false" data-t="backup">Backup</button>
-  </div>
-
-  <div id="t-shifts">
-    <div class="list" id="shiftList"></div>
-    <form id="sf" class="grid">
+<section id="v-shifts" class="view" hidden>
+  <h2 class="vt">Shifts</h2>
+  <div class="list" id="shiftList"></div>
+  <form id="sf" class="card">
+    <h3>Add or edit a shift</h3>
+    <div class="g2">
       <div><label for="sn">Name / code</label><input id="sn" required maxlength="8"></div>
       <div><label for="sc">Color</label><input id="sc" type="color" value="#0f766e"></div>
       <div><label for="ss">Start</label><input id="ss" type="time" required></div>
       <div><label for="se">End</label><input id="se" type="time" required></div>
-      <div><label for="sb">Break (min)</label><input id="sb" type="number" min="0" max="600" value="30" required></div>
-      <div class="row" style="align-items:end"><button class="p" type="submit" id="sbtn">Add shift</button><button type="button" id="scancel" hidden>Cancel</button></div>
-    </form>
-  </div>
-
-  <div id="t-settings" hidden>
-    <div class="grid">
-      <div><label for="r">Hourly rate (MKD)</label><input id="r" type="number" min="0" step="0.01"></div>
-      <div><label for="rn">Night bonus % (22:00–06:00)</label><input id="rn" type="number" min="0" step="0.5"></div>
-      <div><label for="rs">Sunday bonus %</label><input id="rs" type="number" min="0" step="0.5"></div>
-      <div><label for="rh">Public holiday bonus %</label><input id="rh" type="number" min="0" step="0.5"></div>
-      <div><label for="bk">Breaks</label>
-        <select id="bk"><option value="paid">Paid (counted as work time)</option><option value="unpaid">Unpaid (deducted)</option></select></div>
-      <div><label for="bp">Unpaid break position</label>
-        <select id="bp"><option value="middle">Middle of shift</option><option value="start">Start of shift</option><option value="end">End of shift</option></select></div>
+      <div class="full"><label for="sb">Break (minutes)</label><input id="sb" type="number" inputmode="numeric" min="0" max="600" value="30" required></div>
     </div>
-    <p class="note">Under the Labour Relations Law (Art. 132) the daily break counts as working time and is paid, so breaks are paid by default. Sunday and holiday bonuses follow the real calendar date of each hour, so a shift crossing midnight changes day at 00:00. To pay a holiday bonus for hours after midnight, mark the holiday on its own date, even if you have no shift starting that day. Bonuses stack additively. Example: night + holiday = 35% + 250% = 285% on top of base pay. Salary shown is gross: hours × rate + bonuses.</p>
-  </div>
+    <div class="act" style="margin-top:14px"><button class="p" type="submit" id="sbtn">Add shift</button><button type="button" id="scancel" hidden>Cancel</button></div>
+  </form>
+</section>
 
-  <div id="t-backup" hidden>
-    <div class="row">
-      <button class="p" id="exp">Export JSON</button>
-      <button id="imp">Import JSON</button>
-      <input type="file" id="file" accept="application/json,.json" hidden>
+<section id="v-set" class="view" hidden>
+  <h2 class="vt">Settings</h2>
+  <div class="card"><h3>Pay</h3>
+    <div class="g2">
+      <div class="full"><label for="r">Hourly rate (MKD)</label><input id="r" type="number" inputmode="decimal" min="0" step="0.01"></div>
+      <div><label for="rn">Night % (22:00–06:00)</label><input id="rn" type="number" inputmode="decimal" min="0" step="0.5"></div>
+      <div><label for="rs">Sunday %</label><input id="rs" type="number" inputmode="decimal" min="0" step="0.5"></div>
+      <div class="full"><label for="rh">Public holiday %</label><input id="rh" type="number" inputmode="decimal" min="0" step="0.5"></div>
     </div>
-    <p class="note">Data is saved automatically in this browser. Use export to move it to another device. Importing replaces current data.</p>
+    <p class="note">Bonuses stack additively: night + holiday = 35% + 250% = 285% on top of base pay. Sunday and holiday bonuses follow the real calendar date of each hour, so a shift crossing midnight changes day at 00:00. To pay the holiday bonus for hours after midnight, mark the holiday on its own date, even with no shift starting that day. Salary shown is gross: hours × rate + bonuses.</p>
+  </div>
+  <div class="card"><h3>Breaks</h3>
+    <div class="g2">
+      <div class="full"><label for="bk">Breaks are</label><div class="sel"><select id="bk"><option value="paid">Paid (counted as work time)</option><option value="unpaid">Unpaid (deducted)</option></select></div></div>
+      <div class="full"><label for="bp">Unpaid break position</label><div class="sel"><select id="bp"><option value="middle">Middle of shift</option><option value="start">Start of shift</option><option value="end">End of shift</option></select></div></div>
+    </div>
+    <p class="note">Under the Labour Relations Law (Art. 132) the daily break counts as working time and is paid, so breaks are paid by default. Switch to unpaid only if you know your pay works differently.</p>
+  </div>
+  <div class="card"><h3>Timetables</h3>
+    <div class="act"><button class="p" id="pnew">New timetable</button><button id="pren">Rename</button><button class="d" id="pdel">Delete</button></div>
+    <p class="note">Each timetable keeps its own shifts, pay settings and calendar, for example one per job or per person. Switch with the menu at the top. Everything stays on this device.</p>
+  </div>
+  <div class="card"><h3>Backup</h3>
+    <div class="act"><button class="p" id="exp">Export JSON</button><button id="imp">Import JSON</button><input type="file" id="file" accept="application/json,.json" hidden></div>
+    <p class="note">Data is saved automatically in this browser. Export to move it to another device. Importing replaces the data of the current timetable only.</p>
   </div>
 </section>
 </main>
 
+<nav class="bar" aria-label="Main">
+  <button data-v="cal" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+  <button data-v="shifts" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Shifts</button>
+  <button data-v="set" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+</nav>
+
 <dialog id="dlg">
   <form method="dialog" id="df">
+    <div class="grab"></div>
     <h2 id="dt"></h2>
-    <div id="dopts"></div>
-    <label class="opt" style="margin-top:6px;border-top:1px solid var(--line);padding-top:10px"><input type="checkbox" id="dh"> Public holiday</label>
-    <div class="row sp" style="margin-top:12px"><button type="button" id="dc">Cancel</button><button class="p" type="submit" value="ok">Save day</button></div>
+    <div id="dopts" class="opts"></div>
+    <label class="opt hol"><input type="checkbox" id="dh"><span class="dot"></span>Public holiday</label>
+    <div class="act"><button type="button" id="dc">Cancel</button><button class="p" type="submit" value="ok">Save day</button></div>
   </form>
 </dialog>
 
@@ -146,9 +200,15 @@ const defaults = () => ({
   ],
   days: {}
 });
-let S;
-try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* Timetables (profiles): each has its own settings, shifts and days, all stored in this browser */
+const PKEY = 'shiftTrackerProfiles';
+let P; try { P = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
+if (!P || !P.list || !P.list.length) P = { active: 'p1', list: [{ id: 'p1', name: 'My timetable', key: KEY }] };
+const cur = () => P.list.find(p => p.id === P.active) || P.list[0];
+const loadS = () => { try { return JSON.parse(localStorage.getItem(cur().key)) || defaults(); } catch (e) { return defaults(); } };
+let S = loadS();
+const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(cur().key, JSON.stringify(S)); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2, '0');
 const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -191,19 +251,22 @@ function render() {
     const sh = S.shifts.find(x => x.id === e.shift);
     if (sh) { const c = calc(sh, date); for (const f in T) T[f] += c[f]; }
     const cls = ['day', date.getDay() === 0 ? 'sun' : '', e.holiday ? 'hol' : '', k === todayK ? 'today' : ''].join(' ');
-    h += `<button class="${cls}" data-k="${k}" aria-label="${date.toDateString()}${sh ? ', shift ' + esc(sh.name) : ''}${e.holiday ? ', holiday' : ''}">
-      <span class="n">${d}${e.holiday ? ' ★' : ''}</span>${sh ? `<span class="chip" style="background:${esc(sh.color)}">${esc(sh.name)}</span>` : ''}</button>`;
+    h += `<button class="${cls}" data-k="${k}" ${sh ? `style="--c:${esc(sh.color)}"` : ''} aria-label="${date.toDateString()}${sh ? ', shift ' + esc(sh.name) : ''}${e.holiday ? ', holiday' : ''}">
+      <span class="n">${d}</span>${sh ? `<span class="chip">${esc(sh.name)}</span>` : ''}</button>`;
   }
   $('cal').innerHTML = h;
   const base = T.paid / 60 * S.settings.rate;
-  $('sum').innerHTML = [
-    [hrs(T.paid), 'Total hours'], [hrs(T.night), 'Night hours'], [hrs(T.sun), 'Sunday hours'], [hrs(T.hol), 'Holiday hours'],
-    [money(T.bonus), 'Bonus (MKD)'], [money(base + T.bonus), 'Estimated salary (MKD)', 'big']
-  ].map(([v, l, c]) => `<div class="${c || ''}"><b>${v}</b><span>${l}</span></div>`).join('');
-  $('shiftList').innerHTML = S.shifts.length ? S.shifts.map(s => `<div class="row sp">
-    <span><span class="sw" style="background:${esc(s.color)}"></span><b>${esc(s.name)}</b> &nbsp;${s.start}–${s.end}, break ${s.brk} min</span>
-    <span class="row"><button data-edit="${s.id}">Edit</button><button class="d" data-del="${s.id}">Delete</button></span></div>`).join('')
-    : '<p class="note">No shifts yet. Add one below.</p>';
+  const monthName = view.toLocaleString('en-GB', { month: 'long' });
+  $('hero').innerHTML = `<span class="lbl">Estimated salary · ${monthName}</span><div class="amt">${money(base + T.bonus)}<small>MKD</small></div><div class="sub"><span>Base ${money(base)}</span><span>Bonus ${money(T.bonus)}</span></div>`;
+  $('stats').innerHTML = [['Hours', hrs(T.paid), ''], ['Night', hrs(T.night), 'n'], ['Sunday', hrs(T.sun), 's'], ['Holiday', hrs(T.hol), 'h']].map(([l, v, c]) => `<div class="${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('legend').innerHTML = S.shifts.map(s => `<span><i style="background:${esc(s.color)}"></i><b>${esc(s.name)}</b> ${s.start}–${s.end}</span>`).join('');
+  $('shiftList').innerHTML = S.shifts.length ? S.shifts.map(s => {
+    let a = toMin(s.start), b = toMin(s.end); if (b <= a) b += 1440;
+    const dur = b - a - (S.settings.breakPaid === false ? Math.min(s.brk, b - a) : 0);
+    return `<div class="srow"><span class="code" style="background:${esc(s.color)}">${esc(s.name)}</span>
+      <div class="meta"><b>${s.start} – ${s.end}</b><span>${hrs(dur)} h paid · ${s.brk} min break</span></div>
+      <button data-edit="${s.id}" aria-label="Edit shift ${esc(s.name)}">✎</button><button class="d" data-del="${s.id}" aria-label="Delete shift ${esc(s.name)}">✕</button></div>`;
+  }).join('') : '<p class="hint">No shifts yet. Add one below.</p>';
   const st = S.settings;
   [['r','rate'],['rn','night'],['rs','sun'],['rh','hol'],['bp','breakPos']].forEach(([id, f]) => { if (document.activeElement !== $(id)) $(id).value = st[f]; });
   $('bk').value = st.breakPaid === false ? 'unpaid' : 'paid'; $('bp').disabled = st.breakPaid !== false;
@@ -217,9 +280,8 @@ $('cal').addEventListener('click', ev => {
   const e = S.days[activeKey] || {};
   const dt = new Date(activeKey + 'T00:00:00');
   $('dt').textContent = dt.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('dopts').innerHTML = [`<label class="opt"><input type="radio" name="sh" value="" ${!e.shift ? 'checked' : ''}> No shift (day off)</label>`]
-    .concat(S.shifts.map(s => `<label class="opt"><input type="radio" name="sh" value="${s.id}" ${e.shift === s.id ? 'checked' : ''}>
-      <span class="sw" style="background:${esc(s.color)}"></span>${esc(s.name)} &nbsp;<span style="color:var(--mute)">${s.start}–${s.end}</span></label>`)).join('');
+  $('dopts').innerHTML = [`<label class="opt"><input type="radio" name="sh" value="" ${!e.shift ? 'checked' : ''}><span class="dot"></span>Day off</label>`]
+    .concat(S.shifts.map(s => `<label class="opt"><input type="radio" name="sh" value="${s.id}" ${e.shift === s.id ? 'checked' : ''}><span class="dot"></span><span class="sw" style="background:${esc(s.color)}"></span>${esc(s.name)}<em>${s.start}–${s.end}</em></label>`)).join('');
   $('dh').checked = !!e.holiday;
   $('dlg').showModal();
 });
@@ -233,10 +295,11 @@ $('df').addEventListener('submit', () => {
 $('prev').onclick = () => { view.setMonth(view.getMonth() - 1); render(); };
 $('next').onclick = () => { view.setMonth(view.getMonth() + 1); render(); };
 
-/* Tabs */
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['shifts','settings','backup'].forEach(t => $('t-' + t).hidden = t !== b.dataset.t);
+/* Bottom navigation */
+document.querySelectorAll('.bar button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bar button').forEach(x => x.setAttribute('aria-current', x === b ? 'page' : 'false'));
+  ['cal', 'shifts', 'set'].forEach(v => $('v-' + v).hidden = v !== b.dataset.v);
+  scrollTo(0, 0);
 });
 
 /* Settings */
@@ -276,7 +339,7 @@ $('shiftList').addEventListener('click', ev => {
 $('exp').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
-  a.download = `shifts-backup-${key(new Date())}.json`; a.click(); URL.revokeObjectURL(a.href);
+  a.download = `shifts-${cur().name.replace(/[^\w-]+/g, '_')}-${key(new Date())}.json`; a.click(); URL.revokeObjectURL(a.href);
 };
 $('imp').onclick = () => $('file').click();
 $('file').onchange = async () => {
@@ -291,22 +354,56 @@ $('file').onchange = async () => {
   $('file').value = '';
 };
 
+/* Timetable management */
+function renderProf() { $('prof').innerHTML = P.list.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); $('prof').value = cur().id; }
+$('prof').onchange = () => { P.active = $('prof').value; saveP(); S = loadS(); resetForm(); render(); };
+$('pnew').onclick = () => {
+  const n = (prompt('Name for the new timetable:') || '').trim(); if (!n) return;
+  const copy = confirm('Copy shift templates and pay settings from the current timetable?\nOK = copy, Cancel = start with defaults');
+  const id = 'p' + Date.now();
+  S = copy ? { settings: { ...S.settings }, shifts: JSON.parse(JSON.stringify(S.shifts)), days: {} } : defaults();
+  P.list.push({ id, name: n, key: 'shiftTrackerP_' + id }); P.active = id;
+  saveP(); save(); resetForm(); renderProf(); render();
+};
+$('pren').onclick = () => { const n = (prompt('Rename timetable:', cur().name) || '').trim(); if (!n) return; cur().name = n; saveP(); renderProf(); };
+$('pdel').onclick = () => {
+  if (P.list.length < 2) { alert('You need at least one timetable.'); return; }
+  if (!confirm(`Delete "${cur().name}" and all its days? This cannot be undone.`)) return;
+  try { localStorage.removeItem(cur().key); } catch (e) {}
+  P.list = P.list.filter(p => p.id !== P.active); P.active = P.list[0].id;
+  saveP(); S = loadS(); resetForm(); renderProf(); render();
+};
+
 /* Theme: auto / light / dark */
-const THEME_KEY = 'shiftTrackerTheme', modes = ['auto', 'light', 'dark'], icons = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
+const THEME_KEY = 'shiftTrackerTheme', modes = ['auto', 'light', 'dark'], labels = { auto: '◐', light: '☀', dark: '☾' };
 let mode = 'auto'; try { mode = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
 function applyTheme() {
   const root = document.documentElement;
   if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
-  $('theme').textContent = icons[mode];
+  $('theme').textContent = labels[mode]; $('theme').title = 'Theme: ' + mode;
   const dark = mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
-  document.querySelector('meta[name=theme-color]').content = dark ? '#14181d' : '#0f766e';
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0d1216' : '#f3f6f6';
 }
 $('theme').onclick = () => { mode = modes[(modes.indexOf(mode) + 1) % 3]; try { localStorage.setItem(THEME_KEY, mode); } catch (e) {} applyTheme(); };
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', applyTheme);
 applyTheme();
 
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+/* Offline support; reloads once when a new version is installed */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !$('dlg').open) location.reload(); });
+}
 
+$('today').onclick = () => { view = new Date(); view.setDate(1); render(); };
+let tx = 0, ty = 0;
+$('cal').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$('cal').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 40) $(dx < 0 ? 'next' : 'prev').click();
+}, { passive: true });
+
+renderProf();
 render();
 </script>
 </body>
