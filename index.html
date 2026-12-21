@@ -48,11 +48,14 @@ select:disabled{opacity:.5}
 .note{font-size:.8rem;color:var(--mute);margin:12px 0 0;line-height:1.5}
 .hint{text-align:center;color:var(--mute);font-size:.8rem;margin:0 0 10px}
 .vt{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px}
-.mhead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
-.mhead h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
-.seg{display:flex;background:var(--soft);border-radius:13px;padding:3px}
-.seg button{background:none;min-height:38px;padding:0 12px;border-radius:10px;font-size:.9rem}
-.seg button:active{background:var(--card)}
+.mhead{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 12px}
+.mhead h2{font-size:clamp(1rem,5.3vw,1.5rem);width:9.5em;min-width:0;text-align:center}
+#today{background:none;font-weight:800;letter-spacing:-.02em;padding:0}
+.mhead .icon{font-size:26px;flex:none;line-height:1}
+.clock{display:flex;align-items:center;gap:3px}
+.clock select{min-width:0;padding:8px 2px;text-align:center;cursor:pointer}
+.g2>*{min-width:0}
+@media(max-width:359px){.time-field{grid-column:1/-1}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:24px;padding:18px;margin-bottom:10px;box-shadow:0 16px 30px -16px var(--g2)}
 .hero::after{content:"";position:absolute;right:-44px;top:-54px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)}
 .hero .lbl{font-size:.8rem;font-weight:600;opacity:.85}
@@ -106,7 +109,75 @@ dialog h2{font-size:1.1rem;margin:0 0 12px}
 .opt.hol input:checked+.dot{box-shadow:none}.opt.hol input:checked+.dot::after{content:"✓";color:var(--acc-ink);font-size:.8rem;font-weight:800}
 .opt em{font-style:normal;font-weight:500;font-size:.85rem;color:var(--mute);margin-left:auto}
 .sw{width:12px;height:12px;border-radius:4px;flex:none}
-@media(max-width:380px){.hero .amt{font-size:2rem}.mhead h2{font-size:1.3rem}.seg button{padding:0 9px}}
+@media(max-width:380px){.hero .amt{font-size:2rem}}
+
+@media(min-width:700px){
+  body{--page:min(92%,1080px)}
+  main{max-width:var(--page);padding-inline:0}
+  .top{padding-inline:calc((100% - var(--page))/2)}
+  #v-shifts,#v-set{max-width:600px;margin:auto}
+  .cal-card{padding:16px}
+  .cal{gap:8px}
+  .day{aspect-ratio:auto;height:clamp(64px,9vh,96px);padding-top:6px}
+  .day .n{min-width:25px;height:25px;font-size:.92rem}
+  .chip{font-size:.88rem}
+  .dow{font-size:.78rem}
+}
+@media(min-width:900px){
+  #v-cal:not([hidden]){display:grid;grid-template-columns:2fr 3fr;column-gap:16px}
+  .mhead,.cal-card,.hint{grid-column:1/-1}
+  .hero,.stats{margin-bottom:16px}
+  .stats div{display:grid;align-content:center;gap:4px}
+  .stats b{font-size:1.5rem}
+  .stats span{font-size:.85rem}
+  .bar{top:8px;bottom:auto;width:340px;padding:3px}
+  .bar button{flex-direction:row;justify-content:center;gap:6px;min-height:40px;font-size:.82rem}
+  .bar svg{width:18px;height:18px}
+  .pill{max-width:calc(46vw - 244px)}
+  main{padding-bottom:18px}
+}
+
+.glass-toggle{display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:44px;font-size:1rem;color:var(--ink);cursor:pointer;margin:0}
+#glass{appearance:none;-webkit-appearance:none;flex:none;width:52px;min-height:30px;height:30px;border:0;border-radius:20px;padding:3px;margin:0;background:#87929e;cursor:pointer}
+#glass:checked{background:#0c8578}
+#glass::before{content:"";display:block;width:24px;height:24px;background:white;border-radius:50%;box-shadow:0 2px 5px #0003}
+#glass:checked::before{transform:translateX(22px)}
+@media(prefers-reduced-motion:no-preference){#glass::before{transition:transform .2s ease}}
+@media(forced-colors:active){#glass{appearance:auto}#glass::before{display:none}}
+
+/* The original palette and layout stay intact when glass is off. */
+:root[data-glass]{
+  --pane:rgba(255,255,255,.51);--rim:#ffffffc9;--glint:#ffffff69;
+  --wash:#ebf4ff;--aqua:#85e3de;--iris:#bbbafa;--peach:#ffd7bd;
+  --mute:#45586a;--soft:rgba(255,255,255,.55);
+  --edge:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--glint),0 9px 28px -12px #18356245;
+}
+:root[data-glass=dark]{
+  --pane:rgba(17,28,49,.64);--rim:#ffffff54;--glint:#ffffff21;
+  --wash:#091426;--aqua:#09595f;--iris:#423677;--peach:#67384c;
+  --mute:#c1cee0;--soft:rgba(255,255,255,.09);
+}
+[data-glass] body{isolation:isolate}
+[data-glass] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 65% 70% at 10% 14%,var(--aqua),transparent 95%),
+  radial-gradient(ellipse 56% 60% at 94% 62%,var(--iris),transparent 98%),
+  radial-gradient(ellipse 60% 48% at 24% 102%,var(--peach),transparent),var(--wash)}
+[data-glass] :is(.top,.card,.stats div,.srow,.bar,dialog,.mhead .icon){
+  background:linear-gradient(135deg,var(--glint),transparent 45%),var(--pane);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:var(--edge)}
+[data-glass] .top{box-shadow:inset 0 -1px var(--glint)}
+[data-glass] .hero{background:radial-gradient(ellipse at 90% -30%,#ffffff58,transparent 58%),linear-gradient(115deg,#00665ee8,#074f80e8);box-shadow:var(--edge)}
+[data-glass] .day:not([style]):not(.hol),[data-glass] .bar button[aria-current=page]{box-shadow:inset 0 1px var(--rim),0 2px 6px #1234510b}
+[data-glass] .bar{border-radius:36px}
+[data-glass] select option{background:var(--card);color:var(--ink)}
+[data-glass] dialog{background-color:var(--card)}
+@supports (background:color-mix(in srgb,white,transparent)){
+  [data-glass] :is(dialog,.bar,.top){background-color:color-mix(in srgb,var(--card) 78%,transparent)}
+}
+@media(prefers-reduced-transparency:reduce){
+  [data-glass] :is(.top,.card,.stats div,.srow,.bar,dialog,.mhead .icon){background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 </style>
 </head>
 <body>
@@ -118,12 +189,15 @@ dialog h2{font-size:1.1rem;margin:0 0 12px}
 
 <main>
 <section id="v-cal" class="view">
-  <div class="mhead"><h2 id="mt"></h2>
-    <div class="seg"><button id="prev" aria-label="Previous month">‹</button><button id="today">Today</button><button id="next" aria-label="Next month">›</button></div></div>
+  <div class="mhead">
+    <button class="icon" id="prev" aria-label="Previous month">‹</button>
+    <h2 aria-live="polite"><button id="today" title="Return to current month"><span id="mt"></span></button></h2>
+    <button class="icon" id="next" aria-label="Next month">›</button>
+  </div>
   <div class="hero" id="hero"></div>
   <div class="stats" id="stats"></div>
   <div class="card cal-card"><div class="cal" id="cal"></div><div class="legend" id="legend"></div></div>
-  <p class="hint">Tap a day to set a shift or mark a public holiday. Swipe the calendar to change month.</p>
+  <p class="hint">Select a day to set a shift or mark a public holiday. Select the month to return to today.</p>
 </section>
 
 <section id="v-shifts" class="view" hidden>
@@ -134,8 +208,14 @@ dialog h2{font-size:1.1rem;margin:0 0 12px}
     <div class="g2">
       <div><label for="sn">Name / code</label><input id="sn" required maxlength="8"></div>
       <div><label for="sc">Color</label><input id="sc" type="color" value="#0f766e"></div>
-      <div><label for="ss">Start</label><input id="ss" type="time" required></div>
-      <div><label for="se">End</label><input id="se" type="time" required></div>
+      <div class="time-field"><label for="ss">Start (24h)</label>
+        <div class="clock"><select id="ss" aria-label="Start hour" required><option value="">HH</option></select>
+          : <select id="ssm" aria-label="Start minute" required><option value="">MM</option></select></div>
+      </div>
+      <div class="time-field"><label for="se">End (24h)</label>
+        <div class="clock"><select id="se" aria-label="End hour" required><option value="">HH</option></select>
+          : <select id="sem" aria-label="End minute" required><option value="">MM</option></select></div>
+      </div>
       <div class="full"><label for="sb">Break (minutes)</label><input id="sb" type="number" inputmode="numeric" min="0" max="600" value="30" required></div>
     </div>
     <div class="act" style="margin-top:14px"><button class="p" type="submit" id="sbtn">Add shift</button><button type="button" id="scancel" hidden>Cancel</button></div>
@@ -144,6 +224,11 @@ dialog h2{font-size:1.1rem;margin:0 0 12px}
 
 <section id="v-set" class="view" hidden>
   <h2 class="vt">Settings</h2>
+  <div class="card">
+    <h3>Appearance</h3>
+    <label class="glass-toggle">Liquid Glass<input type="checkbox" role="switch" id="glass" aria-describedby="glass-note" autocomplete="off"></label>
+    <p class="note" id="glass-note">Use translucent panels and soft highlights in light and dark mode.</p>
+  </div>
   <div class="card"><h3>Pay</h3>
     <div class="g2">
       <div class="full"><label for="r">Hourly rate (MKD)</label><input id="r" type="number" inputmode="decimal" min="0" step="0.01"></div>
@@ -309,13 +394,25 @@ document.querySelectorAll('.bar button').forEach(b => b.onclick = () => {
 $('bk').addEventListener('change', () => { S.settings.breakPaid = $('bk').value === 'paid'; save(); render(); });
 [['bp','breakPos']].forEach(([id, f]) => $(id).addEventListener('change', () => { S.settings[f] = $(id).value; save(); render(); }));
 
+/* Store times in the existing HH:mm format regardless of browser locale. */
+for (const id of ['ss','se']) {
+  for (let n = 0; n < 24; n++) $(id).add(new Option(pad(n), pad(n)));
+  for (let n = 0; n < 60; n++) $(id+'m').add(new Option(pad(n), pad(n)));
+}
+const readTime = id => $(id).value + ':' + $(id+'m').value;
+function setTime(id, time) {
+  const [hour, minute] = time.split(':');
+  $(id).value = pad(hour);
+  $(id+'m').value = minute;
+}
+
 /* Shift editor */
 let editing = null;
 function resetForm() { editing = null; $('sf').reset(); $('sc').value = '#0f766e'; $('sb').value = 30; $('sbtn').textContent = 'Add shift'; $('scancel').hidden = true; }
 $('scancel').onclick = resetForm;
 $('sf').addEventListener('submit', ev => {
   ev.preventDefault();
-  const o = { name: $('sn').value.trim(), color: $('sc').value, start: $('ss').value, end: $('se').value, brk: Math.max(0, parseInt($('sb').value) || 0) };
+  const o = { name: $('sn').value.trim(), color: $('sc').value, start: readTime('ss'), end: readTime('se'), brk: Math.max(0, parseInt($('sb').value) || 0) };
   if (!o.name) return;
   if (editing) Object.assign(S.shifts.find(s => s.id === editing), o);
   else S.shifts.push({ id: 's' + Date.now(), ...o });
@@ -325,7 +422,7 @@ $('shiftList').addEventListener('click', ev => {
   const ed = ev.target.dataset.edit, del = ev.target.dataset.del;
   if (ed) {
     const s = S.shifts.find(x => x.id === ed); editing = ed;
-    $('sn').value = s.name; $('sc').value = s.color; $('ss').value = s.start; $('se').value = s.end; $('sb').value = s.brk;
+    $('sn').value = s.name; $('sc').value = s.color; setTime('ss', s.start); setTime('se', s.end); $('sb').value = s.brk;
     $('sbtn').textContent = 'Save changes'; $('scancel').hidden = false; $('sn').focus();
   }
   if (del && confirm('Delete this shift? Days using it will become days off.')) {
@@ -377,11 +474,21 @@ $('pdel').onclick = () => {
 /* Theme: auto / light / dark */
 const THEME_KEY = 'shiftTrackerTheme', modes = ['auto', 'light', 'dark'], labels = { auto: '◐', light: '☀', dark: '☾' };
 let mode = 'auto'; try { mode = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+const GLASS_KEY = 'shiftTrackerGlass';
+const glass = $('glass');
+glass.checked = false;
+try { glass.checked = localStorage.getItem(GLASS_KEY) === 'on'; } catch (e) {}
+glass.addEventListener('change', () => {
+  applyTheme();
+  try { localStorage.setItem(GLASS_KEY, glass.checked ? 'on' : 'off'); } catch (e) {}
+});
 function applyTheme() {
   const root = document.documentElement;
   if (mode === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
   $('theme').textContent = labels[mode]; $('theme').title = 'Theme: ' + mode;
   const dark = mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
+  if (glass.checked) root.setAttribute('data-glass', dark ? 'dark' : 'light');
+  else root.removeAttribute('data-glass');
   document.querySelector('meta[name=theme-color]').content = dark ? '#0d1216' : '#f3f6f6';
 }
 $('theme').onclick = () => { mode = modes[(modes.indexOf(mode) + 1) % 3]; try { localStorage.setItem(THEME_KEY, mode); } catch (e) {} applyTheme(); };
