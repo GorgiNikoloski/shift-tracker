@@ -67,10 +67,10 @@ select:disabled{opacity:.5}
 .stats b{display:block;font-size:1.1rem}
 .stats span{font-size:.7rem;font-weight:600;color:var(--mute)}
 .stats .n b{color:var(--ngt)}.stats .s b{color:var(--sun)}.stats .h b{color:var(--hol)}
-.cal-card{padding:12px 10px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-card{min-width:0;padding:12px 10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .dow{font-size:.66rem;font-weight:700;color:var(--mute);text-align:center;text-transform:uppercase;letter-spacing:.04em;padding-bottom:4px}
-.day{aspect-ratio:1/1.12;min-height:0;padding:4px 0 0;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;position:relative;font-weight:600}
+.day{width:100%;min-width:0;aspect-ratio:1/1.12;min-height:48px;padding:4px 0 0;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;position:relative;font-weight:600}
 .day.off{visibility:hidden}
 .day .n{min-width:20px;height:20px;display:grid;place-items:center;font-size:.78rem;color:var(--mute);border-radius:50%;line-height:1}
 .day.sun .n{color:var(--sun)}
@@ -79,8 +79,12 @@ select:disabled{opacity:.5}
 @supports(background:color-mix(in srgb,red,blue)){.day[style]{background:color-mix(in srgb,var(--c) 16%,var(--card))}}
 .day.hol:not([style]){box-shadow:inset 0 0 0 1.5px var(--hol)}
 .day.hol::after{content:"★";position:absolute;top:2px;right:4px;font-size:.62rem;color:var(--hol)}
-.chip{margin-top:auto;margin-bottom:5px;background:var(--c);color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 7px;line-height:1.3}
+.chip{max-width:calc(100% - 4px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;margin-top:auto;margin-bottom:5px;background:var(--c);color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;padding:1px 7px;line-height:1.3}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;color:var(--mute)}
+@media(max-width:430px){
+  .chip{padding-inline:4px}
+  .chip.compact{padding-inline:2px;font-size:clamp(10px,2.9vw,12px)}
+}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.legend b{color:var(--ink)}
 .list{display:grid;gap:10px;margin-bottom:14px}
 .srow{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
@@ -337,7 +341,7 @@ function render() {
     if (sh) { const c = calc(sh, date); for (const f in T) T[f] += c[f]; }
     const cls = ['day', date.getDay() === 0 ? 'sun' : '', e.holiday ? 'hol' : '', k === todayK ? 'today' : ''].join(' ');
     h += `<button class="${cls}" data-k="${k}" ${sh ? `style="--c:${esc(sh.color)}"` : ''} aria-label="${date.toDateString()}${sh ? ', shift ' + esc(sh.name) : ''}${e.holiday ? ', holiday' : ''}">
-      <span class="n">${d}</span>${sh ? `<span class="chip">${esc(sh.name)}</span>` : ''}</button>`;
+      <span class="n">${d}</span>${sh ? `<span class="chip${sh.name.length >= 3 ? ' compact' : ''}" title="${esc(sh.name)}">${esc(sh.name)}</span>` : ''}</button>`;
   }
   $('cal').innerHTML = h;
   const base = T.paid / 60 * S.settings.rate;
